@@ -1,13 +1,19 @@
-import React, { useRef, useState } from "react";
-import { View, Text, TouchableOpacity, Animated, TouchableWithoutFeedback } from "react-native";
 import Button from "@/components/Button";
+import { LanguageContext } from "@/components/LanguageContext";
+import { ThemeContext } from "@/components/ThemeContext";
 import { Image } from "expo-image";
+import React, { useContext, useRef, useState } from "react";
+import { Animated, Text, TouchableOpacity, TouchableWithoutFeedback, View } from "react-native";
 import styles from "../../assets/styles/Home.style.js";
 
 
 export default function HomeScreen({ navigation }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const slideAnim = useRef(new Animated.Value(-250)).current;
+  const { t } = useContext(LanguageContext);
+  const { darkMode } = useContext(ThemeContext);
+  const style = styles[String(darkMode)];
+
 
   const toggleMenu = () => {
     Animated.timing(slideAnim, {
@@ -26,11 +32,11 @@ export default function HomeScreen({ navigation }) {
 
   return (
 
-    <View style={styles.container}>
+    <View style={style.container}>
 
       {menuOpen && (
         <TouchableWithoutFeedback onPress={toggleMenu}>
-          <View style={styles.overlay} />
+          <View style={style.overlay} />
         </TouchableWithoutFeedback>
       )}
 
@@ -43,45 +49,45 @@ export default function HomeScreen({ navigation }) {
         }}
       />
 
-      <TouchableOpacity style={styles.menuButton} onPress={toggleMenu}>
-        <Text style={styles.menuText}>☰</Text>
+      <TouchableOpacity style={style.menuButton} onPress={toggleMenu}>
+        <Text style={style.menuText}>☰</Text>
       </TouchableOpacity>
 
       <Animated.View
-        style={[styles.menu, { transform: [{ translateX: slideAnim }], zIndex: 2 }]}
+        style={[style.menu, { transform: [{ translateX: slideAnim }], zIndex: 2 }]}
       >
-        <Text style={styles.menuTitle}>Menu</Text>
+        <Text style={style.menuTitle}>{t("menuName")}</Text>
 
         <Button
-          style={styles.menuItem}
+          style={style.menuItem}
           onPress={() => navigation.navigate("Profile")}
-          title="👤  Profile"
-          styleText={styles.menuItemText}
+          title={t("profileName")}
+          styleText={style.menuItemText}
         />
 
         <Button
-          style={styles.menuItem}
-          onPress={() => {}}
-          title="⚙️  Settings"
-          styleText={styles.menuItemText}
+          style={style.menuItem}
+          onPress={() => navigation.navigate("Settings")}
+          title={t("settingsName")}
+          styleText={style.menuItemText}
         />
 
         <Button
-          style={styles.menuItem}
+          style={style.menuItem}
           onPress={() => {}}
-          title="🏆  Leaderboard"
-          styleText={styles.menuItemText}
+          title={t("leaderboardName")}
+          styleText={style.menuItemText}
         />
 
       </Animated.View>
 
-      <Text style={styles.title}>Quiz & Trivia App!</Text>
+      <Text style={style.title}>{t("appName")}</Text>
 
       <Button
-        title="Start Quiz"
+        title={t("startQuiz")}
         onPress={() => navigation.navigate("Quiz")}
-        style={styles.startButton}
-        styleText={styles.buttonText}
+        style={style.startButton}
+        styleText={style.buttonText}
       />
     </View>
   );

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Animated, TextStyle, TouchableOpacity, ViewStyle, Text } from "react-native";
+import { Animated, Text, TextStyle, TouchableOpacity, ViewStyle } from "react-native";
 
 
 type ButtonProps = {

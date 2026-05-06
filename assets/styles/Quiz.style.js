@@ -27,7 +27,7 @@ export default StyleSheet.create({
   },
 
   optionText: {
-    color: "#fff",
+    color: "#2E2E2E",
     fontSize: 18,
     textAlign: "center",
     fontFamily: "MainFont"

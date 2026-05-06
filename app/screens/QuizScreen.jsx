@@ -1,27 +1,29 @@
-import React, { useState } from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
-import questions from "../data/questions";
 import Button from "@/components/Button";
-import styles from "../../assets/styles/Quiz.style.js"
+import { LanguageContext } from "@/components/LanguageContext";
+import React, { useContext, useState } from "react";
+import { Image, Text, View } from "react-native";
+import styles from "../../assets/styles/Quiz.style.js";
+import questions from "../data/questions";
 
 
 export default function QuizScreen({ navigation }) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
+  const { language, t } = useContext(LanguageContext);
 
   const handleAnswer = (option) => {
-    const isCorrect = option === questions[currentQuestion].answer;
+    const isCorrect = option === questions[language][currentQuestion].answer;
     const newScore = isCorrect ? score + 1 : score;
 
     const next = currentQuestion + 1;
 
-    if (next < questions.length) {
+    if (next < questions[language].length) {
       setScore(newScore);
       setCurrentQuestion(next);
     } else {
       navigation.navigate("Result", { score: newScore });
     }
-    console.log(questions[currentQuestion].image);
+    console.log(questions[language][currentQuestion].image);
   };
 
   return (
@@ -29,17 +31,17 @@ export default function QuizScreen({ navigation }) {
 
       <View style={styles.card}>
         <Text style={styles.question}>
-          {questions[currentQuestion].question}
+          {questions[language][currentQuestion].question}
         </Text>
 
         <Image
-          source={questions[currentQuestion].image}
+          source={questions[language][currentQuestion].image}
           style={styles.image}
         />
       </View>
 
       <View style={styles.grid}>
-        {questions[currentQuestion].options.map((option, index) => (
+        {questions[language][currentQuestion].options.map((option, index) => (
         <Button
           key={index}
           style={styles.option}

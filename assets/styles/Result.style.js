@@ -12,13 +12,13 @@ export default StyleSheet.create({
 
   title: {
     fontSize: 30,
-    color: "#fff",
+    color: "#2E2E2E",
     fontFamily: "MainFont",
   },
 
   score: {
     fontSize: 50,
-    color: "#fff",
+    color: "#2E2E2E",
     fontFamily: "MainFont",
     marginVertical: 20
   },

@@ -43,7 +43,7 @@ export default StyleSheet.create({
     backgroundColor: "#FFE8BE",
     padding: 12,
     borderRadius: 15,
-    width: 90
+    width: 95
   },
 
   statNumber: {

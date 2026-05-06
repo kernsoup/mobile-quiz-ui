@@ -1,12 +1,14 @@
-import React from "react";
-import { View, Text, Image } from "react-native";
 import Button from "@/components/Button";
-import styles from "../../assets/styles/Result.style.js"
+import { LanguageContext } from "@/components/LanguageContext";
+import React, { useContext } from "react";
+import { Image, Text, View } from "react-native";
+import styles from "../../assets/styles/Result.style.js";
 
 
 export default function ResultScreen({ route, navigation }) {
 
   const { score } = route.params;
+  const { t } = useContext(LanguageContext);
 
   return (
 
@@ -20,14 +22,14 @@ export default function ResultScreen({ route, navigation }) {
           height: "100%",
           }}
       />
-      <Text style={styles.title}>🏆 Your Score</Text>
+      <Text style={styles.title}>{t("score")}</Text>
       <Text style={styles.score}>{score}</Text>
 
       <Button
         style={styles.button}
         styleText={styles.buttonText}
         onPress={() => navigation.navigate("Home")}
-        title={"Play Again"}
+        title={t("playAgain")}
       />
     </View>
   );
